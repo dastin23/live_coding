@@ -1,0 +1,673 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+html,
+body,
+#root{
+    width:100%;
+    height:100%;
+}
+
+body{
+    background:#f6f8fc;
+}
+
+/* ==========================================
+   PAGE
+========================================== */
+
+.validation-page{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:#f7f8fc;
+
+}
+
+/* ==========================================
+   ORANGE BACKGROUND
+========================================== */
+
+.orange-bg{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        180deg,
+        #ff6b35,
+        #ff8a00
+    );
+
+}
+
+.orange-bg::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:520px;
+    height:520px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    left:-180px;
+    bottom:-180px;
+
+}
+
+.orange-bg::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:260px;
+    height:260px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    right:-60px;
+    top:-50px;
+
+}
+
+/* ==========================================
+   CARD
+========================================== */
+
+.validation-card{
+
+    position:relative;
+
+    width:1200px;
+    max-width:95vw;
+
+    max-height:92vh;
+
+    overflow-y:auto;
+
+    background:#fff;
+
+    border-radius:28px;
+
+    padding:30px;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.validation-header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.validation-header h1{
+
+    color:#1f2937;
+
+    margin-bottom:8px;
+
+    font-size:24px;
+
+    font-weight: 600;
+
+}
+
+.validation-header p{
+
+    color:#6b7280;
+
+    font-size:15px;
+
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.validation-content{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:30px;
+
+}
+
+/* ==========================================
+   LEFT
+========================================== */
+
+.left-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.panel-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:20px;
+
+    font-weight:600;
+
+    color:#1f2937;
+
+    margin-bottom:18px;
+
+}
+
+.camera-container{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.camera,
+.preview{
+
+    width:100%;
+
+    aspect-ratio:16/9;
+
+    height:auto;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+}
+
+/* ==========================================
+   RIGHT
+========================================== */
+
+.right-panel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* ==========================================
+   INFO CARD
+========================================== */
+
+.info-card{
+
+    background:#fafbfc;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:18px;
+
+    padding:18px;
+
+}
+
+.info-card h3{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:15px;
+
+    color:#374151;
+
+}
+
+/* ==========================================
+   PHOTO
+========================================== */
+
+.photo-success{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    color:#16a34a;
+
+}
+
+.photo-success svg{
+
+    font-size:28px;
+
+}
+
+.photo-empty{
+
+    color:#9ca3af;
+
+}
+
+/* ==========================================
+   LOCATION
+========================================== */
+
+.location-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 0;
+
+    border-bottom:1px solid #ececec;
+
+}
+
+.location-item:last-child{
+
+    border:none;
+
+}
+
+.location-item span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#6b7280;
+
+}
+
+.location-item strong{
+
+    color:#111827;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.submit-btn{
+
+    width:100%;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.submit-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(37,99,235,.35);
+
+}
+
+.submit-btn:disabled{
+
+    opacity:.6;
+
+    cursor:not-allowed;
+
+}
+
+/* ==========================================
+   SUCCESS
+========================================== */
+
+.success-card{
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:#ecfdf5;
+
+    border-left:6px solid #22c55e;
+
+}
+
+.error-card{
+
+    padding:20px;
+
+    border-radius:18px;
+
+    background:#fef2f2;
+
+    border-left:6px solid #ef4444;
+
+}
+
+.result-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+    font-size:20px;
+
+}
+
+.result-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin:12px 0;
+
+}
+
+.message{
+
+    margin-top:15px;
+
+    color:#374151;
+
+}
+
+/* ==========================================
+   DASHBOARD BUTTON
+========================================== */
+
+.dashboard-btn{
+
+    margin-top:20px;
+
+    width:100%;
+
+    height:52px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#16a34a;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.3s;
+
+}
+
+.dashboard-btn:hover{
+
+    background:#15803d;
+
+}
+
+/* ==========================================
+   CAMERA BUTTON
+========================================== */
+
+.camera-container button{
+
+    margin-top:20px;
+
+    width:100%;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.camera-container button:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1000px){
+
+.validation-card{
+
+    width:95%;
+
+}
+
+.validation-content{
+
+    grid-template-columns:1fr;
+
+}
+
+.camera,
+.preview{
+
+    height:380px;
+
+}
+
+}
+
+/* ==========================================
+   CAMERA WRAPPER
+========================================== */
+
+.camera-wrapper{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/* STATUS */
+
+.camera-status{
+
+    margin-bottom:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#2563eb;
+
+    font-weight:600;
+
+}
+
+.camera-status.success{
+
+    color:#16a34a;
+
+}
+
+/* VIDEO */
+
+.camera,
+.preview{
+
+    width:100%;
+
+    height:520px;
+
+    object-fit:cover;
+
+    border-radius:18px;
+
+    border:2px solid #edf2f7;
+
+    background:#000;
+
+}
+
+/* BUTTON */
+
+.capture-btn,
+.retake-btn{
+
+    margin-top:20px;
+
+    height:56px;
+
+    border:none;
+
+    border-radius:14px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.capture-btn{
+
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+}
+
+.capture-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 15px 30px rgba(37,99,235,.35);
+
+}
+
+.retake-btn{
+
+    background:#f97316;
+
+    color:white;
+
+}
+
+.retake-btn:hover{
+
+    background:#ea580c;
+
+}
